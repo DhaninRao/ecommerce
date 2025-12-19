@@ -1,0 +1,103 @@
+# -----------------------------
+# Java / Maven
+# -----------------------------
+/target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven build output and reports
+**/target/**
+**/target/surefire-reports/
+**/target/failsafe-reports/
+**/target/jacoco.exec
+
+# -----------------------------
+# IDEs
+# -----------------------------
+# IntelliJ
+/.idea/
+*.iml
+out/
+
+# Eclipse
+.metadata/
+.project
+.classpath
+.settings/
+
+# VS Code
+.vscode/
+
+# -----------------------------
+# OS files
+# -----------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# -----------------------------
+# Logs
+# -----------------------------
+*.log
+logs/
+
+# -----------------------------
+# Docker / Compose
+# -----------------------------
+# Local override files and envs
+docker-compose.override.yml
+.env
+.env.*
+
+# Docker artifacts
+docker-compose*.yml
+**/.env
+
+# -----------------------------
+# Certificates / Keystores / Secrets
+# -----------------------------
+*.jks
+*.keystore
+secrets/
+*.pem
+*.p12
+*.crt
+*.key
+
+# -----------------------------
+# Generated sources / classes / compiled
+# -----------------------------
+**/generated-sources/
+**/generated-resources/
+**/classes/
+
+# -----------------------------
+# Test / coverage
+# -----------------------------
+coverage/
+*.lcov
+*.coverage
+
+# -----------------------------
+# Misc
+# -----------------------------
+*.log
+*.tmp
+*.swp
+*.swo
+*.bak
+npm-debug.log*
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/shelf/**
+
+# If you accidentally committed local config files (uncomment to use)
+# src/**/application-local.yml
+# src/**/application-dev.yml
+# src/**/application-*.local.yml
+
+# End of file

@@ -1,0 +1,122 @@
+### Authentication Service Examples (via API Gateway)
+
+# Register a new user
+POST http://localhost:8080/api/auth/signup
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+###
+
+# Login user
+POST http://localhost:8080/api/auth/signin
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "password123"
+}
+
+###
+
+# Login admin (default admin created on startup)
+POST http://localhost:8080/api/auth/signin
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+###
+
+# Get all users (Admin only - replace {JWT_TOKEN} with actual token)
+GET http://localhost:8080/api/auth/users
+Authorization: Bearer {JWT_TOKEN}
+
+###
+
+# Promote user to admin (Admin only)
+PUT http://localhost:8080/api/auth/users/2/promote
+Authorization: Bearer {JWT_TOKEN}
+
+###
+
+### Newsletter Service Examples (via API Gateway)
+
+# Subscribe to newsletter
+POST http://localhost:8080/api/newsletter/subscribe
+Content-Type: application/json
+
+{
+  "email": "subscriber@example.com",
+  "name": "John Doe",
+  "frequency": "MONTHLY"
+}
+
+###
+
+# Unsubscribe from newsletter
+POST http://localhost:8080/api/newsletter/unsubscribe?email=subscriber@example.com
+
+###
+
+# Get all subscriptions (Admin)
+GET http://localhost:8080/api/newsletter/admin/subscriptions
+
+###
+
+# Create newsletter (Admin)
+POST http://localhost:8080/api/newsletter/admin/newsletters
+Content-Type: application/json
+
+{
+  "title": "New Winter Collection 2024",
+  "content": "Check out our amazing new winter collection with 30% off on all items!"
+}
+
+###
+
+# Get all newsletters (Admin)
+GET http://localhost:8080/api/newsletter/admin/newsletters
+
+###
+
+# Send newsletter (Admin)
+POST http://localhost:8080/api/newsletter/admin/newsletters/1/send
+
+###
+
+# Refresh JWT Token
+POST http://localhost:8080/api/auth/refreshtoken
+Content-Type: application/json
+
+{
+  "refreshToken": "your-refresh-token-here"
+}
+
+###
+
+### Health Checks
+
+# Eureka Server
+GET http://localhost:8761/
+
+###
+
+# API Gateway Health
+GET http://localhost:8080/actuator/health
+
+###
+
+# Auth Service Health (Direct)
+GET http://localhost:8081/actuator/health
+
+###
+
+# Newsletter Service Health (Direct)
+GET http://localhost:8082/actuator/health
